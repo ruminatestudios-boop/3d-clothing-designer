@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add the clothing designer to your Shopify store</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #000; font: 15px/1.55 "Helvetica Neue", Inter, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 680px; margin: 0 auto; padding: 56px 20px 80px; }
+h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
+h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+p { margin: 0 0 12px; } .soft { color: #6b6b6b; }
+section { margin-top: 32px; padding-top: 24px; border-top: 1px solid #e5e5e5; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: grid; gap: 6px; font-size: 13px; }
+input, select { width: 100%; height: 46px; padding: 0 12px; border: 1px solid #bdbdbd; border-radius: 0; background: #fff; color: #000; font: inherit; font-size: 16px; }
+pre { margin: 16px 0 10px; padding: 16px; background: #f5f5f5; font: 13px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+button { width: 100%; min-height: 48px; border: 0; background: #000; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { background: #222; } :is(input, select, button, a):focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+ol, ul { margin: 0; padding-left: 20px; } li { margin-bottom: 8px; } a { color: inherit; }
+@media (max-width: 560px) { main { padding-top: 32px; } .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body><main>
+<h1>Let customers design their own clothes in your shop</h1>
+<p class="soft">Free to use. Copy one line, paste it into your Shopify store. <a href="./">Try the designer first</a></p>
+<section>
+  <h2>1. Get your line</h2>
+  <div class="two">
+    <label>Your product's page address <input id="product" placeholder="yourshop.com/products/custom-tee" autocomplete="off" spellcheck="false"></label>
+    <label>What it is <select id="garment"><option value="tee">T-shirt</option><option value="sweat">Sweatshirt</option><option value="hoodie">Hoodie</option><option value="shorts">Fight shorts</option></select></label>
+  </div>
+  <pre id="line"></pre>
+  <button type="button" id="copy">Copy the line</button>
+</section>
+<section>
+  <h2>2. Paste it into your store</h2>
+  <ol><li>In Shopify, open <b>Online Store</b>, then <b>Themes</b>, then <b>Customize</b>.</li><li>Go to the page you want it on.</li><li>Choose <b>Add section</b>, then <b>Custom Liquid</b>.</li><li>Paste the line and press <b>Save</b>.</li></ol>
+  <p class="soft" style="margin-top:12px">To be safe, duplicate your theme and try it on the copy first.</p>
+</section>
+<section>
+  <h2>3. Check an order</h2>
+  <p>Sizes and price come from your product. Place a test order, and you should see these under the item:</p>
+  <ul><li>The colour of each part</li><li>The words, their colour, size and position</li><li>The customer's own graphic</li><li>A picture of the front and the back</li></ul>
+</section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const line = () => { const h = $("product").value.trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop().toLowerCase().replace(/[^\p{L}\p{N}_-]/gu, "") || "your-product"; $("line").textContent = `<script src="${new URL("embed.js", location.href).href}" data-product="${h}" data-garment="${$("garment").value}"><\/script>`; $("copy").textContent = "Copy the line"; };
+$("product").oninput = $("garment").onchange = line; line();
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("line").textContent); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("line")); $("copy").textContent = "Press copy on your keyboard"; } };
+</script>
+</body></html>
